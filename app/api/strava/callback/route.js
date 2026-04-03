@@ -1,0 +1,79 @@
+import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import fs from "node:fs";
+import path from "node:path";
+
+const STRAVA_SESSION_FILE = path.join(process.cwd(), ".data", "strava-session.json");
+
+function persistStravaSession(value) {
+  fs.mkdirSync(path.dirname(STRAVA_SESSION_FILE), { recursive: true });
+  fs.writeFileSync(STRAVA_SESSION_FILE, JSON.stringify(value, null, 2));
+}
+
+function getBaseUrl(request) {
+  const configuredUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  return configuredUrl || request.nextUrl.origin;
+}
+
+export async function GET(request) {
+  const requestUrl = new URL(request.url);
+  const code = requestUrl.searchParams.get("code");
+  const state = requestUrl.searchParams.get("state");
+  const error = requestUrl.searchParams.get("error");
+  const cookieStore = await cookies();
+  const savedState = cookieStore.get("strava_oauth_state")?.value ?? "";
+
+  if (error) {
+    return NextResponse.redirect(new URL(`/fitness?strava=${error}`, request.url));
+  }
+
+  if (!code || !state || !savedState || state !== savedState) {
+    return NextResponse.redirect(new URL("/fitness?strava=invalid-state", request.url));
+  }
+
+  const response = await fetch("https://www.strava.com/oauth/token", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      client_id: process.env.STRAVA_CLIENT_ID,
+      client_secret: process.env.STRAVA_CLIENT_SECRET,
+      code,
+      grant_type: "authorization_code",
+    }),
+  });
+
+  if (!response.ok) {
+    return NextResponse.redirect(new URL("/fitness?strava=token-error", request.url));
+  }
+
+  const payload = await response.json();
+  const athleteName = [payload.athlete?.firstname, payload.athlete?.lastname]
+    .filter(Boolean)
+    .join(" ");
+
+  persistStravaSession({
+    refreshToken: payload.refresh_token,
+    athleteName,
+  });
+
+  cookieStore.set("strava_refresh_token", payload.refresh_token, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 180,
+  });
+  cookieStore.set("strava_athlete_name", athleteName, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 180,
+  });
+  cookieStore.delete("strava_oauth_state");
+
+  const redirectTarget = new URL("/fitness?strava=connected", getBaseUrl(request));
+  return NextResponse.redirect(redirectTarget);
+}
