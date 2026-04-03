@@ -1,5 +1,9 @@
 import ArtCard from "@/components/ArtCard";
+import EmptyState from "@/components/EmptyState";
+import PageShell from "@/components/PageShell";
 import SectionHeading from "@/components/SectionHeading";
+import StatCard from "@/components/StatCard";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getArtOverview } from "@/lib/content";
 
 export const metadata = {
@@ -7,25 +11,11 @@ export const metadata = {
   description: "Track pixel art and sketch progress in one markdown-backed gallery.",
 };
 
-function EmptyState({ title, folder }) {
-  return (
-    <div className="rounded-[2rem] border border-dashed border-stone-300 bg-white/50 p-6">
-      <h3 className="text-xl font-semibold tracking-tight text-stone-950">
-        {title}
-      </h3>
-      <p className="mt-3 text-sm leading-7 text-stone-600">
-        Add markdown notes in `{folder}` with frontmatter like `title`, `date`,
-        `status`, `image-url`, `tools`, and `description`.
-      </p>
-    </div>
-  );
-}
-
 export default function ArtPage() {
   const overview = getArtOverview();
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-10 px-6 py-16 sm:px-10 lg:px-12">
+    <PageShell>
       <SectionHeading
         eyebrow="Art"
         title="Track visual work across pixel art and sketches"
@@ -33,68 +23,50 @@ export default function ArtPage() {
       />
 
       <section className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-[2rem] border border-white/10 bg-white/75 p-5 shadow-[0_20px_70px_rgba(15,23,42,0.08)]">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
-            Total pieces
-          </p>
-          <p className="mt-3 text-4xl font-semibold tracking-tight text-stone-950">
-            {overview.stats.total}
-          </p>
-        </div>
-        <div className="rounded-[2rem] border border-white/10 bg-white/75 p-5 shadow-[0_20px_70px_rgba(15,23,42,0.08)]">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
-            Pixel art
-          </p>
-          <p className="mt-3 text-4xl font-semibold tracking-tight text-stone-950">
-            {overview.stats.pixelArt}
-          </p>
-        </div>
-        <div className="rounded-[2rem] border border-white/10 bg-white/75 p-5 shadow-[0_20px_70px_rgba(15,23,42,0.08)]">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
-            Sketches
-          </p>
-          <p className="mt-3 text-4xl font-semibold tracking-tight text-stone-950">
-            {overview.stats.sketches}
-          </p>
-        </div>
+        <StatCard label="Total pieces" value={overview.stats.total} />
+        <StatCard label="Pixel art" value={overview.stats.pixelArt} />
+        <StatCard label="Sketches" value={overview.stats.sketches} />
       </section>
 
       <section className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="rounded-[2rem] border border-white/10 bg-[linear-gradient(135deg,_rgba(251,191,36,0.15),_rgba(255,255,255,0.84))] p-6 shadow-[0_20px_70px_rgba(217,119,6,0.12)]">
-          <h2 className="text-2xl font-semibold tracking-tight text-stone-950">
-            Log your progress
-          </h2>
-          <p className="mt-3 text-sm leading-7 text-stone-700">
+        <Card>
+          <CardHeader>
+            <CardTitle>Log your progress</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-5 pt-0">
+            <p className="text-sm leading-7 text-muted-foreground">
             Keep one markdown file per piece or study. Use `content/art/pixel-art`
             for finished sprites, tiles, palettes, and experiments. Use
             `content/art/sketches` for drawing drills, anatomy studies, and
             rough iterations.
-          </p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-3xl bg-white/75 p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-stone-500">
-                Pixel art folder
-              </p>
-              <p className="mt-2 font-mono text-sm text-stone-900">
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Card size="sm">
+                <CardHeader>
+                  <CardTitle className="text-sm">Pixel art folder</CardTitle>
+                </CardHeader>
+                <CardContent className="pt-0 font-mono text-sm">
                 content/art/pixel-art
-              </p>
-            </div>
-            <div className="rounded-3xl bg-white/75 p-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-stone-500">
-                Sketch folder
-              </p>
-              <p className="mt-2 font-mono text-sm text-stone-900">
+                </CardContent>
+              </Card>
+              <Card size="sm">
+                <CardHeader>
+                  <CardTitle className="text-sm">Sketch folder</CardTitle>
+                </CardHeader>
+                <CardContent className="pt-0 font-mono text-sm">
                 content/art/sketches
-              </p>
+                </CardContent>
+              </Card>
             </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
-        <div className="rounded-[2rem] border border-white/10 bg-stone-950 p-6 text-stone-50 shadow-[0_30px_90px_rgba(15,23,42,0.28)]">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Suggested frontmatter
-          </h2>
-          <pre className="mt-5 overflow-x-auto rounded-3xl bg-white/5 p-5 text-sm leading-7 text-stone-100">
+        <Card>
+          <CardHeader>
+            <CardTitle>Suggested frontmatter</CardTitle>
+          </CardHeader>
+          <CardContent className="pt-0">
+          <pre className="overflow-x-auto rounded-xl border bg-muted p-5 text-sm leading-7 text-foreground">
             <code>{`---
 title: Rooftop Cat
 date: 2026-04-02
@@ -107,7 +79,8 @@ description: Small environment study with a stronger sunset palette.
 
 Short notes about what improved, what felt hard, and what to try next.`}</code>
           </pre>
-        </div>
+          </CardContent>
+        </Card>
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
@@ -122,7 +95,7 @@ Short notes about what improved, what felt hard, and what to try next.`}</code>
               ))}
             </div>
           ) : (
-            <EmptyState title="No pixel art yet" folder="content/art/pixel-art" />
+            <EmptyState title="No pixel art yet" description="Add markdown notes in `content/art/pixel-art` with frontmatter like `title`, `date`, `status`, `image-url`, `tools`, and `description`." />
           )}
         </div>
 
@@ -137,10 +110,10 @@ Short notes about what improved, what felt hard, and what to try next.`}</code>
               ))}
             </div>
           ) : (
-            <EmptyState title="No sketches yet" folder="content/art/sketches" />
+            <EmptyState title="No sketches yet" description="Add markdown notes in `content/art/sketches` with frontmatter like `title`, `date`, `status`, `image-url`, `tools`, and `description`." />
           )}
         </div>
       </section>
-    </main>
+    </PageShell>
   );
 }

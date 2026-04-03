@@ -2,6 +2,17 @@
 
 import { useState } from "react";
 import BookCard from "@/components/BookCard";
+import EmptyState from "@/components/EmptyState";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 function sortBooks(books, sort) {
   const sortedBooks = [...books];
@@ -22,6 +33,15 @@ function sortBooks(books, sort) {
   });
 
   return sortedBooks;
+}
+
+function FilterBlock({ label, children }) {
+  return (
+    <div className="grid gap-2">
+      <p className="text-sm font-medium">{label}</p>
+      {children}
+    </div>
+  );
 }
 
 export default function BooksExplorer({ books, authors, categories }) {
@@ -49,84 +69,77 @@ export default function BooksExplorer({ books, authors, categories }) {
   const visibleBooks = sortBooks(filteredBooks, sort);
 
   return (
-    <section className="space-y-8">
-      <div className="grid gap-4 rounded-[2rem] border border-white/10 bg-white/70 p-5 shadow-[0_20px_70px_rgba(15,23,42,0.08)] backdrop-blur md:grid-cols-[2fr_1fr_1fr_1fr]">
-        <label className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
-            Search
-          </span>
-          <input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search title, author, or description"
-            className="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-amber-500"
-          />
-        </label>
-        <label className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
-            Category
-          </span>
-          <select
-            value={selectedCategory}
-            onChange={(event) => setSelectedCategory(event.target.value)}
-            className="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-amber-500"
-          >
-            <option value="">All categories</option>
-            {categories.map((category) => (
-              <option key={category} value={category}>
-                {category}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
-            Author
-          </span>
-          <select
-            value={selectedAuthor}
-            onChange={(event) => setSelectedAuthor(event.target.value)}
-            className="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-amber-500"
-          >
-            <option value="">All authors</option>
-            {authors.map((author) => (
-              <option key={author} value={author}>
-                {author}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
-            Sort
-          </span>
-          <select
-            value={sort}
-            onChange={(event) => setSort(event.target.value)}
-            className="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-amber-500"
-          >
-            <option value="title">Title (A-Z)</option>
-            <option value="publishDate">Publish date (Newest)</option>
-          </select>
-        </label>
-      </div>
+    <section className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Filter library</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-4 md:grid-cols-[2fr_1fr_1fr_1fr]">
+          <FilterBlock label="Search">
+            <Input
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search title, author, or description"
+            />
+          </FilterBlock>
+          <FilterBlock label="Category">
+            <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="All categories" />
+              </SelectTrigger>
+              <SelectContent>
+                {categories.map((category) => (
+                  <SelectItem key={category} value={category}>
+                    {category}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </FilterBlock>
+          <FilterBlock label="Author">
+            <Select value={selectedAuthor} onValueChange={setSelectedAuthor}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="All authors" />
+              </SelectTrigger>
+              <SelectContent>
+                {authors.map((author) => (
+                  <SelectItem key={author} value={author}>
+                    {author}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </FilterBlock>
+          <FilterBlock label="Sort">
+            <Select value={sort} onValueChange={setSort}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Sort" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="title">Title (A-Z)</SelectItem>
+                <SelectItem value="publishDate">Publish date (Newest)</SelectItem>
+              </SelectContent>
+            </Select>
+          </FilterBlock>
+        </CardContent>
+      </Card>
 
       <div className="flex items-center justify-between gap-4">
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-muted-foreground">
           {visibleBooks.length} {visibleBooks.length === 1 ? "book" : "books"}
         </p>
-        <button
+        <Button
           type="button"
+          variant="outline"
           onClick={() => {
             setSearch("");
             setSelectedAuthor("");
             setSelectedCategory("");
             setSort("title");
           }}
-          className="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-900 hover:text-stone-950"
         >
           Reset filters
-        </button>
+        </Button>
       </div>
 
       {visibleBooks.length > 0 ? (
@@ -136,15 +149,10 @@ export default function BooksExplorer({ books, authors, categories }) {
           ))}
         </div>
       ) : (
-        <div className="rounded-[2rem] border border-dashed border-stone-300 bg-white/50 px-6 py-16 text-center">
-          <h2 className="text-2xl font-semibold text-stone-900">
-            No books match these filters
-          </h2>
-          <p className="mt-2 text-stone-600">
-            Adjust the search, author, or category filters to broaden the
-            results.
-          </p>
-        </div>
+        <EmptyState
+          title="No books match these filters"
+          description="Adjust the search, author, or category filters to broaden the results."
+        />
       )}
     </section>
   );

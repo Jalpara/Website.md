@@ -1,3 +1,5 @@
+import EmptyState from "@/components/EmptyState";
+import PageShell from "@/components/PageShell";
 import SectionHeading from "@/components/SectionHeading";
 import SongCard from "@/components/SongCard";
 import { getInstrumentSummary } from "@/lib/content";
@@ -11,7 +13,7 @@ export default function InstrumentsPage() {
   const instruments = getInstrumentSummary();
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-12 px-6 py-16 sm:px-10 lg:px-12">
+    <PageShell className="gap-12">
       <SectionHeading
         eyebrow="Music"
         title="Your instruments, songs, and practice notes"
@@ -34,12 +36,13 @@ export default function InstrumentsPage() {
               ))}
             </div>
           ) : (
-            <div className="rounded-[2rem] border border-dashed border-stone-300 bg-white/50 px-6 py-12 text-center text-stone-600">
-              Add markdown songs under `content/instruments/{instrument.instrument}`.
-            </div>
+            <EmptyState
+              title={`No ${instrument.label} songs yet`}
+              description={`Add markdown songs under content/instruments/${instrument.instrument}.`}
+            />
           )}
         </section>
       ))}
-    </main>
+    </PageShell>
   );
 }

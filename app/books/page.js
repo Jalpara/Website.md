@@ -1,4 +1,5 @@
 import BooksExplorer from "@/components/BooksExplorer";
+import PageShell from "@/components/PageShell";
 import SectionHeading from "@/components/SectionHeading";
 import { getAllBooks } from "@/lib/content";
 
@@ -17,13 +18,13 @@ export default function BooksPage() {
   ).sort((a, b) => a.localeCompare(b));
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-10 px-6 py-16 sm:px-10 lg:px-12">
+    <PageShell>
       <SectionHeading
         eyebrow="Library"
         title="Books from your Obsidian vault"
         description="The grid below is driven entirely by markdown frontmatter in `content/books`. Search, filter, and sort happen in code without a database."
       />
       <BooksExplorer books={books} authors={authors} categories={categories} />
-    </main>
+    </PageShell>
   );
 }

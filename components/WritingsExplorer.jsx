@@ -1,7 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import EmptyState from "@/components/EmptyState";
 import WritingCard from "@/components/WritingCard";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+function FilterBlock({ label, children }) {
+  return (
+    <div className="grid gap-2">
+      <p className="text-sm font-medium">{label}</p>
+      {children}
+    </div>
+  );
+}
 
 export default function WritingsExplorer({
   writings,
@@ -33,89 +53,81 @@ export default function WritingsExplorer({
   });
 
   return (
-    <section className="space-y-8">
-      <div className="grid gap-4 rounded-[2rem] border border-white/10 bg-white/70 p-5 shadow-[0_20px_70px_rgba(15,23,42,0.08)] backdrop-blur md:grid-cols-[2fr_1fr_1fr_1fr]">
-        <label className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
-            Search
-          </span>
-          <input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search title, excerpt, or series"
-            className="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-amber-500"
-          />
-        </label>
-        <label className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
-            Tag
-          </span>
-          <select
-            value={selectedTag}
-            onChange={(event) => setSelectedTag(event.target.value)}
-            className="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-amber-500"
-          >
-            <option value="">All tags</option>
-            {tags.map((tag) => (
-              <option key={tag} value={tag}>
-                {tag}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
-            Series
-          </span>
-          <select
-            value={selectedSeries}
-            onChange={(event) => setSelectedSeries(event.target.value)}
-            className="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-amber-500"
-          >
-            <option value="">All series</option>
-            {series.map((entry) => (
-              <option key={entry} value={entry}>
-                {entry}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
-            Status
-          </span>
-          <select
-            value={selectedStatus}
-            onChange={(event) => setSelectedStatus(event.target.value)}
-            className="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-amber-500"
-          >
-            <option value="">All statuses</option>
-            {statuses.map((status) => (
-              <option key={status} value={status}>
-                {status}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
+    <section className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Filter writing</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-4 md:grid-cols-[2fr_1fr_1fr_1fr]">
+          <FilterBlock label="Search">
+            <Input
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search title, excerpt, or series"
+            />
+          </FilterBlock>
+          <FilterBlock label="Tag">
+            <Select value={selectedTag} onValueChange={setSelectedTag}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="All tags" />
+              </SelectTrigger>
+              <SelectContent>
+                {tags.map((tag) => (
+                  <SelectItem key={tag} value={tag}>
+                    {tag}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </FilterBlock>
+          <FilterBlock label="Series">
+            <Select value={selectedSeries} onValueChange={setSelectedSeries}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="All series" />
+              </SelectTrigger>
+              <SelectContent>
+                {series.map((entry) => (
+                  <SelectItem key={entry} value={entry}>
+                    {entry}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </FilterBlock>
+          <FilterBlock label="Status">
+            <Select value={selectedStatus} onValueChange={setSelectedStatus}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="All statuses" />
+              </SelectTrigger>
+              <SelectContent>
+                {statuses.map((status) => (
+                  <SelectItem key={status} value={status}>
+                    {status}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </FilterBlock>
+        </CardContent>
+      </Card>
 
       <div className="flex items-center justify-between gap-4">
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-muted-foreground">
           {visibleWritings.length}{" "}
           {visibleWritings.length === 1 ? "piece" : "pieces"}
         </p>
-        <button
+        <Button
           type="button"
+          variant="outline"
           onClick={() => {
             setSearch("");
             setSelectedTag("");
             setSelectedSeries("");
             setSelectedStatus("");
           }}
-          className="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-900 hover:text-stone-950"
         >
           Reset filters
-        </button>
+        </Button>
       </div>
 
       {visibleWritings.length > 0 ? (
@@ -125,15 +137,10 @@ export default function WritingsExplorer({
           ))}
         </div>
       ) : (
-        <div className="rounded-[2rem] border border-dashed border-stone-300 bg-white/50 px-6 py-16 text-center">
-          <h2 className="text-2xl font-semibold text-stone-900">
-            No writing matches these filters
-          </h2>
-          <p className="mt-2 text-stone-600">
-            Adjust the search, tag, series, or status filters to broaden the
-            results.
-          </p>
-        </div>
+        <EmptyState
+          title="No writing matches these filters"
+          description="Adjust the search, tag, series, or status filters to broaden the results."
+        />
       )}
     </section>
   );

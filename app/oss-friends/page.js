@@ -1,3 +1,4 @@
+import PageShell from "@/components/PageShell";
 import SectionHeading from "@/components/SectionHeading";
 import OssFriendCard from "@/components/OssFriendCard";
 import { getAllOssFriends } from "@/lib/content";
@@ -11,7 +12,7 @@ export default async function OssFriendsPage() {
   const friends = await getAllOssFriends();
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-10 px-6 py-16 sm:px-10 lg:px-12">
+    <PageShell>
       <SectionHeading
         eyebrow="OSS Friends"
         title="Open-source tools we can discover live"
@@ -22,6 +23,6 @@ export default async function OssFriendsPage() {
           <OssFriendCard key={friend.href} friend={friend} />
         ))}
       </div>
-    </main>
+    </PageShell>
   );
 }

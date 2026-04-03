@@ -1,4 +1,6 @@
+import EmptyState from "@/components/EmptyState";
 import ExternalResourceCard from "@/components/ExternalResourceCard";
+import PageShell from "@/components/PageShell";
 import SectionHeading from "@/components/SectionHeading";
 import { getAllOpenStartups } from "@/lib/content";
 
@@ -11,7 +13,7 @@ export default function OpenStartupsPage() {
   const startups = getAllOpenStartups();
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-10 px-6 py-16 sm:px-10 lg:px-12">
+    <PageShell>
       <SectionHeading
         eyebrow="Open Startups"
         title="Startup transparency pages stored as markdown entries"
@@ -29,16 +31,11 @@ export default function OpenStartupsPage() {
           ))}
         </div>
       ) : (
-        <div className="rounded-[2rem] border border-dashed border-stone-300 bg-white/50 px-6 py-16 text-center">
-          <h2 className="text-2xl font-semibold text-stone-900">
-            No open startups added yet
-          </h2>
-          <p className="mt-2 text-stone-600">
-            Add markdown files under `content/open-startups` to populate this
-            directory.
-          </p>
-        </div>
+        <EmptyState
+          title="No open startups added yet"
+          description="Add markdown files under `content/open-startups` to populate this directory."
+        />
       )}
-    </main>
+    </PageShell>
   );
 }

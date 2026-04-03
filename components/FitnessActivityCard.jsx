@@ -1,3 +1,6 @@
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 function formatMetric(label, value) {
   if (!value) {
     return null;
@@ -15,37 +18,31 @@ export default function FitnessActivityCard({ activity }) {
   ].filter(Boolean);
 
   const content = (
-    <article className="rounded-[2rem] border border-white/10 bg-white/70 p-5 shadow-[0_20px_70px_rgba(15,23,42,0.08)]">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700">
-            {activity.type}
+    <Card className="h-full transition-shadow hover:shadow-md">
+      <CardHeader className="gap-3">
+        <div className="flex flex-wrap gap-2">
+          <Badge>{activity.type}</Badge>
+          <Badge variant="outline">{activity.activityDate}</Badge>
+        </div>
+        <CardTitle className="text-lg">{activity.title}</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4 pt-0">
+        {metrics.length > 0 ? (
+          <div className="flex flex-wrap gap-2">
+            {metrics.map((metric) => (
+              <Badge key={metric} variant="outline">
+                {metric}
+              </Badge>
+            ))}
+          </div>
+        ) : null}
+        {activity.description ? (
+          <p className="text-sm leading-6 text-muted-foreground">
+            {activity.description}
           </p>
-          <h3 className="mt-2 text-xl font-semibold tracking-tight text-stone-950">
-            {activity.title}
-          </h3>
-        </div>
-        <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-600">
-          {activity.activityDate}
-        </span>
-      </div>
-
-      {metrics.length > 0 ? (
-        <div className="mt-4 flex flex-wrap gap-2 text-xs text-stone-500">
-          {metrics.map((metric) => (
-            <span key={metric} className="rounded-full bg-stone-100 px-3 py-1">
-              {metric}
-            </span>
-          ))}
-        </div>
-      ) : null}
-
-      {activity.description ? (
-        <p className="mt-4 text-sm leading-7 text-stone-600">
-          {activity.description}
-        </p>
-      ) : null}
-    </article>
+        ) : null}
+      </CardContent>
+    </Card>
   );
 
   if (activity.externalUrl) {
