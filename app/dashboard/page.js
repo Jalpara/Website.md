@@ -6,9 +6,11 @@ import {
   FolderKanban,
   ShieldCheck,
 } from "lucide-react";
+import Link from "next/link";
 import DashboardAuthPanel from "@/components/DashboardAuthPanel";
 import DashboardAnalyticsChart from "@/components/DashboardAnalyticsChart";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -123,6 +125,21 @@ export default async function DashboardPage() {
                   ? overview.strava.athleteName || "Owner account linked"
                   : "Reconnect from the dashboard API flow."}
               </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {overview.strava.connected ? (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    render={<Link href="/api/strava/disconnect" />}
+                  >
+                    Disconnect Strava
+                  </Button>
+                ) : (
+                  <Button size="sm" render={<Link href="/api/strava/connect" />}>
+                    Connect Strava
+                  </Button>
+                )}
+              </div>
             </div>
           </CardContent>
         </Card>
