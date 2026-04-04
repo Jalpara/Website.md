@@ -1,5 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+} from "@/components/ui/card";
 import SectionHeading from "@/components/SectionHeading";
 import {
   getAllSongParams,
@@ -26,12 +32,16 @@ function SongMeta({ label, value }) {
   }
 
   return (
-    <div className="rounded-3xl border border-stone-200 bg-stone-50 p-4">
+    <Card className="gap-3 border-border/70 bg-background/90 py-4">
+      <CardHeader className="px-4">
       <p className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
         {label}
       </p>
+      </CardHeader>
+      <CardContent className="px-4 pt-0">
       <p className="mt-2 text-sm leading-7 text-stone-700">{value}</p>
-    </div>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -52,12 +62,19 @@ export default async function SongDetailPage({ params }) {
         Back to instruments
       </Link>
 
-      <section className="space-y-8 rounded-[2rem] border border-white/10 bg-white/70 p-8 shadow-[0_20px_70px_rgba(15,23,42,0.08)] backdrop-blur">
+      <Card className="border-border/70 bg-background/90">
+        <CardContent className="space-y-8 pt-6">
         <SectionHeading
           eyebrow={song.instrumentLabel}
           title={song.title}
           description={song.description || "Personal practice notes and song guidance."}
         />
+
+        <div className="flex flex-wrap gap-2">
+          <Badge>{song.instrumentLabel}</Badge>
+          {song.difficulty ? <Badge variant="secondary">{song.difficulty}</Badge> : null}
+          {song.tempo ? <Badge variant="outline">{song.tempo}</Badge> : null}
+        </div>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <SongMeta label="Composer" value={song.composer} />
@@ -67,19 +84,22 @@ export default async function SongDetailPage({ params }) {
         </div>
 
         {song.recordingUrl ? (
-          <div className="rounded-[2rem] border border-stone-200 bg-stone-50 p-5">
+          <Card className="border-border/70 bg-muted/20">
+            <CardContent className="pt-6">
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-stone-500">
               Recording
             </p>
             <audio controls className="mt-4 w-full">
               <source src={song.recordingUrl} />
             </audio>
-          </div>
+            </CardContent>
+          </Card>
         ) : null}
 
         {song.instrument === "piano" ? (
           song.pianoEmbedUrl ? (
-            <div className="rounded-[2rem] border border-stone-200 bg-stone-50 p-5">
+            <Card className="border-border/70 bg-muted/20">
+              <CardContent className="pt-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-[0.24em] text-stone-500">
@@ -105,24 +125,27 @@ export default async function SongDetailPage({ params }) {
                   className="w-full"
                 />
               </div>
-            </div>
+              </CardContent>
+            </Card>
           ) : null
         ) : song.notes.length > 0 ? (
-          <div className="rounded-[2rem] border border-white/10 bg-stone-950 p-6 text-stone-50 shadow-[0_30px_90px_rgba(15,23,42,0.28)]">
+          <Card className="border-border/70 bg-background/90">
+            <CardContent className="pt-6">
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-sky-300">
               Song notes
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {song.notes.map((note, index) => (
-                <span
+                <Badge
                   key={`${note}-${index}`}
-                  className="rounded-full bg-white/10 px-3 py-2 text-sm"
+                  variant="outline"
                 >
                   {note}
-                </span>
+                </Badge>
               ))}
             </div>
-          </div>
+            </CardContent>
+          </Card>
         ) : null}
 
         {song.contentHtml ? (
@@ -131,7 +154,8 @@ export default async function SongDetailPage({ params }) {
             dangerouslySetInnerHTML={{ __html: song.contentHtml }}
           />
         ) : null}
-      </section>
+        </CardContent>
+      </Card>
     </main>
   );
 }

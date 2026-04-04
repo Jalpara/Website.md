@@ -1,6 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+} from "@/components/ui/card";
 import SectionHeading from "@/components/SectionHeading";
 import { getAllBirdSlugs, getBirdBySlug } from "@/lib/content";
 
@@ -24,30 +36,16 @@ function BirdMeta({ label, value }) {
   }
 
   return (
-    <div className="rounded-3xl border border-stone-200 bg-stone-50 p-4">
+    <Card className="gap-3 border-border/70 bg-background/90 py-4">
+      <CardHeader className="px-4">
       <p className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
         {label}
       </p>
+      </CardHeader>
+      <CardContent className="px-4 pt-0">
       <p className="mt-2 text-sm leading-7 text-stone-700">{value}</p>
-    </div>
-  );
-}
-
-function InfoSection({ title, text }) {
-  if (!text) {
-    return null;
-  }
-
-  return (
-    <details className="group rounded-[1.5rem] border border-stone-200 bg-stone-50/70 p-5">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold uppercase tracking-[0.24em] text-stone-500 marker:content-none">
-        <span>{title}</span>
-        <span className="text-lg leading-none text-stone-400 transition group-open:rotate-45">
-          +
-        </span>
-      </summary>
-      <p className="mt-4 text-[15px] leading-8 text-stone-700">{text}</p>
-    </details>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -186,30 +184,6 @@ function ClassificationRow({ label, value, italic = false }) {
   );
 }
 
-function BirdLink({ href, children, tone = "stone" }) {
-  if (!href) {
-    return null;
-  }
-
-  const toneClasses =
-    tone === "emerald"
-      ? "border-emerald-200 bg-emerald-50 text-emerald-900 hover:border-emerald-300 hover:bg-emerald-100"
-      : tone === "sky"
-        ? "border-sky-200 bg-sky-50 text-sky-900 hover:border-sky-300 hover:bg-sky-100"
-        : "border-stone-200 bg-stone-50 text-stone-900 hover:border-stone-300 hover:bg-stone-100";
-
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className={`inline-flex rounded-full border px-4 py-2 text-sm font-medium transition ${toneClasses}`}
-    >
-      {children}
-    </a>
-  );
-}
-
 export default async function BirdDetailPage({ params }) {
   const { slug } = await params;
   const bird = await getBirdBySlug(slug);
@@ -229,7 +203,7 @@ export default async function BirdDetailPage({ params }) {
 
       <section className="grid gap-10 lg:grid-cols-[380px_1fr] lg:items-start">
         <div className="space-y-6">
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-emerald-100 shadow-[0_30px_90px_rgba(15,23,42,0.16)]">
+          <Card className="gap-0 overflow-hidden border-border/70 bg-background/90">
             {bird.api?.imageUrl ? (
               <Image
                 src={bird.api.imageUrl}
@@ -245,17 +219,19 @@ export default async function BirdDetailPage({ params }) {
                 {bird.name}
               </div>
             )}
-          </div>
+          </Card>
 
           {bird.api?.structured?.scientificName ? (
-            <section className="rounded-[1.75rem] border border-stone-200 bg-stone-50 p-5 text-center">
-              <p className="bg-stone-200/80 px-3 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-sky-700">
+            <Card className="border-border/70 bg-background/90 text-center">
+              <CardContent className="space-y-4 pt-6">
+              <p className="rounded-md bg-muted px-3 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-sky-700">
                 Binomial Name
               </p>
               <p className="mt-4 text-3xl font-semibold italic text-stone-950">
                 {bird.api.structured.scientificName}
               </p>
-            </section>
+              </CardContent>
+            </Card>
           ) : null}
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
@@ -275,8 +251,9 @@ export default async function BirdDetailPage({ params }) {
 
           <ConservationStatus status={bird.api?.structured?.conservationStatus} />
 
-          <section className="rounded-[1.75rem] border border-sky-100 bg-[linear-gradient(135deg,_rgba(14,165,233,0.08),_rgba(255,255,255,0.95))] p-5">
-            <p className="bg-sky-50 px-3 py-2 text-center text-xs font-semibold uppercase tracking-[0.24em] text-sky-700">
+          <Card className="border-border/70 bg-background/90">
+            <CardContent className="pt-6">
+            <p className="rounded-md bg-muted px-3 py-2 text-center text-xs font-semibold uppercase tracking-[0.24em] text-sky-700">
               Scientific Classification
             </p>
             <div className="mt-4">
@@ -311,10 +288,12 @@ export default async function BirdDetailPage({ params }) {
                 italic
               />
             </div>
-          </section>
+            </CardContent>
+          </Card>
         </div>
 
-        <article className="space-y-8 rounded-[2rem] border border-white/10 bg-white/70 p-8 shadow-[0_20px_70px_rgba(15,23,42,0.08)] backdrop-blur">
+        <Card className="border-border/70 bg-background/90">
+          <CardContent className="space-y-8 pt-6">
           <SectionHeading
             eyebrow="Bird Detail"
             title={bird.name}
@@ -327,7 +306,8 @@ export default async function BirdDetailPage({ params }) {
           />
 
           {bird.audio?.audioUrl ? (
-            <section className="rounded-[1.75rem] border border-emerald-100 bg-[linear-gradient(135deg,_rgba(16,185,129,0.1),_rgba(255,255,255,0.95))] p-5">
+            <Card className="border-border/70 bg-muted/20">
+              <CardContent className="pt-6">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700">
                 Listen
               </p>
@@ -346,29 +326,37 @@ export default async function BirdDetailPage({ params }) {
                   Recording by {bird.audio.recordist}
                 </p>
               ) : null}
-            </section>
+              </CardContent>
+            </Card>
           ) : null}
 
           <div className="flex flex-wrap gap-3">
-            <BirdLink href={bird.library?.referenceUrl} tone="sky">
-              Open on Wikipedia
-            </BirdLink>
-            <BirdLink href={bird.audio?.assetUrl} tone="emerald">
-              Open recording
-            </BirdLink>
+            {bird.library?.referenceUrl ? <Badge variant="outline">Wikipedia linked</Badge> : null}
+            {bird.audio?.assetUrl ? <Badge variant="secondary">Recording linked</Badge> : null}
           </div>
 
-          {bird.api?.summary ? (
-            <InfoSection title="Overview" text={bird.api.summary} />
-          ) : null}
-
-          {bird.api?.sections?.map((section) => (
-            <InfoSection
-              key={section.key}
-              title={section.label}
-              text={section.text}
-            />
-          ))}
+          <Accordion defaultValue={bird.api?.summary ? "overview" : bird.api?.sections?.[0]?.key}>
+            {bird.api?.summary ? (
+              <AccordionItem value="overview" className="rounded-xl border border-border/70 bg-muted/20 px-4">
+                <AccordionTrigger className="py-4 text-sm font-semibold uppercase tracking-[0.18em] no-underline hover:no-underline">
+                  Overview
+                </AccordionTrigger>
+                <AccordionContent className="text-[15px] leading-8 text-stone-700">
+                  {bird.api.summary}
+                </AccordionContent>
+              </AccordionItem>
+            ) : null}
+            {bird.api?.sections?.map((section) => (
+              <AccordionItem key={section.key} value={section.key} className="mt-3 rounded-xl border border-border/70 bg-muted/20 px-4">
+                <AccordionTrigger className="py-4 text-sm font-semibold uppercase tracking-[0.18em] no-underline hover:no-underline">
+                  {section.label}
+                </AccordionTrigger>
+                <AccordionContent className="text-[15px] leading-8 text-stone-700">
+                  {section.text}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
 
           {bird.contentHtml ? (
             <div
@@ -376,7 +364,8 @@ export default async function BirdDetailPage({ params }) {
               dangerouslySetInnerHTML={{ __html: bird.contentHtml }}
             />
           ) : null}
-        </article>
+          </CardContent>
+        </Card>
       </section>
     </main>
   );

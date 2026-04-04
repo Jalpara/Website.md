@@ -20,7 +20,7 @@ function getCellClasses(level) {
 
 export default function FitnessHeatmap({ heatmap }) {
   return (
-    <section className="rounded-[2rem] border border-white/10 bg-white/75 p-6 shadow-[0_20px_70px_rgba(15,23,42,0.08)] backdrop-blur">
+    <section className="rounded-xl border border-border/70 bg-background/90 p-6">
       <div className="flex items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight text-stone-950">

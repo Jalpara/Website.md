@@ -155,9 +155,9 @@ export default function AppShell({ children }) {
         <SidebarRail />
       </Sidebar>
 
-      <div className="flex min-h-svh w-full flex-1 flex-col bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.85),_rgba(244,244,245,0.92)_45%,_rgba(228,228,231,0.96))] dark:bg-[radial-gradient(circle_at_top,_rgba(37,99,235,0.18),_rgba(15,23,42,0.96)_42%,_rgba(2,6,23,1))]">
+      <div className="app-surface flex min-h-svh w-full flex-1 flex-col">
         <header className="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur">
-          <div className="mx-auto flex w-full max-w-[1600px] items-center gap-3 px-4 py-3 md:px-6">
+          <div className="flex w-full items-center gap-3 px-4 py-3 md:px-6">
             <SidebarTrigger />
             <div className="min-w-0 flex-1">
               <Breadcrumb>
@@ -186,7 +186,7 @@ export default function AppShell({ children }) {
         <div className="flex flex-1 flex-col">{children}</div>
 
         <footer className="border-t border-border/70 bg-background/90">
-          <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-4 py-4 md:px-6">
+          <div className="flex w-full items-center justify-between px-4 py-4 md:px-6">
             <p className="text-xs text-muted-foreground">
               Markdown stays the source of truth.
             </p>
