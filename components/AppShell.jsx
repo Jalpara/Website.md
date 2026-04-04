@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  FolderKanban,
   Bird,
   BookOpen,
   Briefcase,
@@ -26,7 +27,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { buttonVariants } from "@/components/ui/button";
 import {
   Sidebar,
   SidebarContent,
@@ -43,22 +43,43 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import ThemeToggle from "@/components/ThemeToggle";
-import { cn } from "@/lib/utils";
+import SidebarAccountPanel from "@/components/SidebarAccountPanel";
 
-const navigationItems = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/books", label: "Books", icon: BookOpen },
-  { href: "/writing", label: "Writing", icon: NotebookPen },
-  { href: "/fitness", label: "Fitness", icon: Trophy },
-  { href: "/rubiks", label: "Rubik's", icon: TimerReset },
-  { href: "/art", label: "Art", icon: Palette },
-  { href: "/academia", label: "Academia", icon: GraduationCap },
-  { href: "/people", label: "People", icon: PersonStanding },
-  { href: "/open-startups", label: "Startups", icon: Rocket },
-  { href: "/company-handbooks", label: "Handbooks", icon: Briefcase },
-  { href: "/oss-friends", label: "OSS Friends", icon: Feather },
-  { href: "/birds", label: "Birds", icon: Bird },
-  { href: "/instruments", label: "Instruments", icon: Music4 },
+const navigationGroups = [
+  {
+    label: "Overview",
+    items: [
+      { href: "/", label: "Home", icon: Home },
+      { href: "/about", label: "About", icon: FolderKanban },
+    ],
+  },
+  {
+    label: "Knowledge",
+    items: [
+      { href: "/books", label: "Books", icon: BookOpen },
+      { href: "/writing", label: "Writing", icon: NotebookPen },
+      { href: "/academia", label: "Academia", icon: GraduationCap },
+      { href: "/company-handbooks", label: "Handbooks", icon: Briefcase },
+    ],
+  },
+  {
+    label: "Life",
+    items: [
+      { href: "/fitness", label: "Fitness", icon: Trophy },
+      { href: "/rubiks", label: "Rubik's", icon: TimerReset },
+      { href: "/birds", label: "Birds", icon: Bird },
+      { href: "/instruments", label: "Instruments", icon: Music4 },
+      { href: "/art", label: "Art", icon: Palette },
+    ],
+  },
+  {
+    label: "Network",
+    items: [
+      { href: "/people", label: "Interesting People", icon: PersonStanding },
+      { href: "/open-startups", label: "Open Startups", icon: Rocket },
+      { href: "/oss-friends", label: "OSS Friends", icon: Feather },
+    ],
+  },
 ];
 
 function formatSegment(value) {
@@ -98,7 +119,7 @@ export default function AppShell({ children }) {
 
   return (
     <SidebarProvider defaultOpen>
-      <Sidebar variant="inset" collapsible="icon">
+        <Sidebar variant="inset" collapsible="icon">
         <SidebarHeader className="border-b border-sidebar-border px-2 py-3">
           <SidebarMenu>
             <SidebarMenuItem>
@@ -123,34 +144,34 @@ export default function AppShell({ children }) {
         </SidebarHeader>
 
         <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Navigate</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {navigationItems.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <SidebarMenuItem key={item.href}>
-                      <SidebarMenuButton
-                        render={<Link href={item.href} />}
-                        tooltip={item.label}
-                        isActive={isRouteActive(pathname, item.href)}
-                      >
-                        <Icon />
-                        <span>{item.label}</span>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  );
-                })}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
+      {navigationGroups.map((group) => (
+            <SidebarGroup key={group.label}>
+              <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <SidebarMenuItem key={item.href}>
+                        <SidebarMenuButton
+                          render={<Link href={item.href} />}
+                          tooltip={item.label}
+                          isActive={isRouteActive(pathname, item.href)}
+                        >
+                          <Icon />
+                          <span>{item.label}</span>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    );
+                  })}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          ))}
         </SidebarContent>
 
         <SidebarFooter className="border-t border-sidebar-border p-3 text-xs text-sidebar-foreground/70">
-          <p className="group-data-[collapsible=icon]:hidden">
-            Cmd/Ctrl + B toggles the sidebar.
-          </p>
+          <SidebarAccountPanel />
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
@@ -186,19 +207,10 @@ export default function AppShell({ children }) {
         <div className="flex flex-1 flex-col">{children}</div>
 
         <footer className="border-t border-border/70 bg-background/90">
-          <div className="flex w-full items-center justify-between px-4 py-4 md:px-6">
+          <div className="flex w-full items-center px-4 py-4 md:px-6">
             <p className="text-xs text-muted-foreground">
               Markdown stays the source of truth.
             </p>
-            <Link
-              href="/dashboard"
-              className={cn(
-                buttonVariants({ variant: "ghost", size: "sm" }),
-                "text-xs text-muted-foreground opacity-70 hover:opacity-100",
-              )}
-            >
-              Admin
-            </Link>
           </div>
         </footer>
       </div>

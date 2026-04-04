@@ -16,12 +16,12 @@ export default function PeoplePage() {
     <PageShell>
       <SectionHeading
         eyebrow="Interesting People"
-        title="People stored as markdown entries"
+        title="Interesting people stored as markdown entries"
         description="Each person is a note in `content/interesting-people`. Cards show metadata from frontmatter and open the person’s website directly."
       />
 
       {people.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {people.map((person) => (
             <PersonCard key={person.slug} person={person} />
           ))}

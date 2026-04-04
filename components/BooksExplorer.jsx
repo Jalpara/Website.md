@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import BookCard from "@/components/BookCard";
 import EmptyState from "@/components/EmptyState";
 import { Button } from "@/components/ui/button";
@@ -51,26 +51,29 @@ export default function BooksExplorer({ books, authors, categories }) {
   const [sort, setSort] = useState("title");
 
   const searchValue = search.trim().toLowerCase();
-  const filteredBooks = books.filter((book) => {
-    const matchesSearch = searchValue
-      ? [book.title, book.subtitle, book.author, book.description]
-          .filter(Boolean)
-          .some((value) => value.toLowerCase().includes(searchValue))
-      : true;
-    const matchesAuthor = selectedAuthor
-      ? book.authors.includes(selectedAuthor)
-      : true;
-    const matchesCategory = selectedCategory
-      ? book.categories.includes(selectedCategory)
-      : true;
+  const visibleBooks = useMemo(() => {
+    const filteredBooks = books.filter((book) => {
+      const matchesSearch = searchValue
+        ? [book.title, book.subtitle, book.author, book.description]
+            .filter(Boolean)
+            .some((value) => value.toLowerCase().includes(searchValue))
+        : true;
+      const matchesAuthor = selectedAuthor && selectedAuthor !== "all"
+        ? book.authors.includes(selectedAuthor)
+        : true;
+      const matchesCategory = selectedCategory && selectedCategory !== "all"
+        ? book.categories.includes(selectedCategory)
+        : true;
 
-    return matchesSearch && matchesAuthor && matchesCategory;
-  });
-  const visibleBooks = sortBooks(filteredBooks, sort);
+      return matchesSearch && matchesAuthor && matchesCategory;
+    });
+
+    return sortBooks(filteredBooks, sort);
+  }, [books, searchValue, selectedAuthor, selectedCategory, sort]);
 
   return (
     <section className="space-y-6">
-      <Card>
+      <Card className="border-border/70 bg-background/90">
         <CardHeader>
           <CardTitle>Filter library</CardTitle>
         </CardHeader>
@@ -78,16 +81,24 @@ export default function BooksExplorer({ books, authors, categories }) {
           <FilterBlock label="Search">
             <Input
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => {
+                setSearch(event.target.value);
+              }}
               placeholder="Search title, author, or description"
             />
           </FilterBlock>
           <FilterBlock label="Category">
-            <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+            <Select
+              value={selectedCategory || "all"}
+              onValueChange={(value) => {
+                setSelectedCategory(value);
+              }}
+            >
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="All categories" />
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value="all">All categories</SelectItem>
                 {categories.map((category) => (
                   <SelectItem key={category} value={category}>
                     {category}
@@ -97,11 +108,17 @@ export default function BooksExplorer({ books, authors, categories }) {
             </Select>
           </FilterBlock>
           <FilterBlock label="Author">
-            <Select value={selectedAuthor} onValueChange={setSelectedAuthor}>
+            <Select
+              value={selectedAuthor || "all"}
+              onValueChange={(value) => {
+                setSelectedAuthor(value);
+              }}
+            >
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="All authors" />
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value="all">All authors</SelectItem>
                 {authors.map((author) => (
                   <SelectItem key={author} value={author}>
                     {author}
@@ -111,7 +128,12 @@ export default function BooksExplorer({ books, authors, categories }) {
             </Select>
           </FilterBlock>
           <FilterBlock label="Sort">
-            <Select value={sort} onValueChange={setSort}>
+            <Select
+              value={sort}
+              onValueChange={(value) => {
+                setSort(value);
+              }}
+            >
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="Sort" />
               </SelectTrigger>
@@ -143,7 +165,7 @@ export default function BooksExplorer({ books, authors, categories }) {
       </div>
 
       {visibleBooks.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
           {visibleBooks.map((book) => (
             <BookCard key={book.slug} book={book} />
           ))}

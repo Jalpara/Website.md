@@ -16,6 +16,7 @@ export async function GET(request) {
   const cookieStore = await cookies();
   cookieStore.delete("strava_refresh_token");
   cookieStore.delete("strava_athlete_name");
+  cookieStore.delete("strava_athlete_id");
   cookieStore.delete("strava_oauth_state");
 
   if (fs.existsSync(STRAVA_SESSION_FILE)) {

@@ -1,6 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+} from "@/components/ui/card";
 import {
   formatDate,
   getAllBookSlugs,
@@ -30,12 +36,16 @@ export async function generateMetadata({ params }) {
 
 function DetailItem({ label, value }) {
   return (
-    <div className="rounded-3xl border border-stone-200 bg-stone-50 p-4">
+    <Card className="gap-3 border-border/70 bg-background/90 py-4">
+      <CardHeader className="px-4">
       <p className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
         {label}
       </p>
+      </CardHeader>
+      <CardContent className="px-4 pt-0">
       <p className="mt-2 text-sm leading-7 text-stone-700">{value}</p>
-    </div>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -48,7 +58,7 @@ export default async function BookDetailPage({ params }) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-6 py-16 sm:px-10 lg:px-12">
+    <main className="flex w-full flex-1 flex-col gap-10 px-6 py-16 sm:px-10 lg:px-12">
       <Link
         href="/books"
         className="text-sm font-medium text-stone-600 transition hover:text-stone-950"
@@ -57,7 +67,7 @@ export default async function BookDetailPage({ params }) {
       </Link>
 
       <section className="grid gap-10 lg:grid-cols-[380px_1fr] lg:items-start">
-        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-stone-200 shadow-[0_30px_90px_rgba(15,23,42,0.16)]">
+        <Card className="gap-0 overflow-hidden border-border/70 bg-background/90">
           {book.coverUrl ? (
             <Image
               src={book.coverUrl}
@@ -68,17 +78,19 @@ export default async function BookDetailPage({ params }) {
               className="aspect-[4/5] h-full w-full object-cover"
             />
           ) : (
-            <div className="flex aspect-[4/5] items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.18),_transparent_55%),linear-gradient(135deg,_#3f3f46,_#18181b)] p-8 text-center text-3xl font-semibold text-white">
-              {book.title}
-            </div>
-          )}
-        </div>
+              <div className="flex aspect-[4/5] items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.18),_transparent_55%),linear-gradient(135deg,_#3f3f46,_#18181b)] p-8 text-center text-3xl font-semibold text-white">
+                {book.title}
+              </div>
+            )}
+        </Card>
 
-        <article className="space-y-8 rounded-[2rem] border border-white/10 bg-white/70 p-8 shadow-[0_20px_70px_rgba(15,23,42,0.08)] backdrop-blur">
+        <Card className="border-border/70 bg-background/90">
+          <CardContent className="space-y-8 pt-6">
           <div className="space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-amber-700">
-              {book.category}
-            </p>
+            <div className="flex flex-wrap gap-2">
+              {book.category ? <Badge>{book.category}</Badge> : null}
+              {book.publisher ? <Badge variant="outline">{book.publisher}</Badge> : null}
+            </div>
             <div>
               <h1 className="text-4xl font-semibold tracking-tight text-stone-950 sm:text-5xl">
                 {book.title}
@@ -116,7 +128,7 @@ export default async function BookDetailPage({ params }) {
                 <Link
                   key={category}
                   href={`/tags/${slugify(category)}`}
-                  className="rounded-full border border-amber-700/20 bg-amber-50 px-4 py-2 text-sm font-medium text-stone-800 transition hover:border-amber-500 hover:text-stone-950"
+                  className="inline-flex h-8 items-center justify-center rounded-md border border-border bg-background px-3 py-2 text-sm font-medium shadow-xs transition hover:bg-muted"
                 >
                   {category}
                 </Link>
@@ -130,7 +142,8 @@ export default async function BookDetailPage({ params }) {
               dangerouslySetInnerHTML={{ __html: book.contentHtml }}
             />
           ) : null}
-        </article>
+          </CardContent>
+        </Card>
       </section>
     </main>
   );

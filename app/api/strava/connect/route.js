@@ -2,11 +2,6 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getFirebaseSessionUser } from "@/lib/content";
 
-function getBaseUrl(request) {
-  const configuredUrl = process.env.APP_URL?.trim();
-  return configuredUrl || request.nextUrl.origin;
-}
-
 export async function GET(request) {
   const currentUser = await getFirebaseSessionUser();
 
@@ -28,7 +23,7 @@ export async function GET(request) {
     maxAge: 60 * 10,
   });
 
-  const redirectUri = `${getBaseUrl(request)}/api/strava/callback`;
+  const redirectUri = `${request.nextUrl.origin}/api/strava/callback`;
   const authorizeUrl = new URL("https://www.strava.com/oauth/authorize");
   authorizeUrl.searchParams.set("client_id", process.env.STRAVA_CLIENT_ID);
   authorizeUrl.searchParams.set("response_type", "code");

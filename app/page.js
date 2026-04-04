@@ -3,6 +3,7 @@ import SectionHeading from "@/components/SectionHeading";
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -48,6 +49,11 @@ const featuredSections = [
     title: "Academia",
     description: "Courses, learning tracks, and study references.",
   },
+  {
+    href: "/about",
+    title: "Background",
+    description: "Past work, volunteering, leadership roles, and the path so far.",
+  },
 ];
 
 export default async function HomePage() {
@@ -64,7 +70,7 @@ export default async function HomePage() {
     ]);
 
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-12 px-6 py-16 sm:px-10 lg:px-12">
+    <main className="flex w-full flex-1 flex-col gap-12 px-6 py-16 sm:px-10 lg:px-12">
       <section className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
         <div className="space-y-6">
           <SectionHeading
@@ -88,9 +94,9 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <Card className="border-border/70 bg-stone-950 text-stone-50 ring-0 shadow-[0_30px_90px_rgba(15,23,42,0.28)]">
+        <Card className="border-border/70 bg-background/90 ring-0 shadow-sm">
           <CardHeader>
-            <CardTitle className="text-sm uppercase tracking-[0.26em] text-amber-300">
+            <CardTitle className="text-sm uppercase tracking-[0.26em] text-primary">
               Snapshot
             </CardTitle>
           </CardHeader>
@@ -98,35 +104,35 @@ export default async function HomePage() {
             <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
             <div>
               <p className="text-4xl font-semibold">{books.length}</p>
-              <p className="mt-1 text-sm text-stone-300">Books</p>
+              <p className="mt-1 text-sm text-muted-foreground">Books</p>
             </div>
             <div>
               <p className="text-4xl font-semibold">{writings.length}</p>
-              <p className="mt-1 text-sm text-stone-300">Writings</p>
+              <p className="mt-1 text-sm text-muted-foreground">Writings</p>
             </div>
             <div>
               <p className="text-4xl font-semibold">{birds.length}</p>
-              <p className="mt-1 text-sm text-stone-300">Bird notes</p>
+              <p className="mt-1 text-sm text-muted-foreground">Bird notes</p>
             </div>
             <div>
               <p className="text-4xl font-semibold">{fitnessActivities.length}</p>
-              <p className="mt-1 text-sm text-stone-300">Fitness logs</p>
+              <p className="mt-1 text-sm text-muted-foreground">Fitness logs</p>
             </div>
             <div>
               <p className="text-4xl font-semibold">{rubiksPractices.length}</p>
-              <p className="mt-1 text-sm text-stone-300">Cube practices</p>
+              <p className="mt-1 text-sm text-muted-foreground">Cube practices</p>
             </div>
             <div>
               <p className="text-4xl font-semibold">{people.length}</p>
-              <p className="mt-1 text-sm text-stone-300">People</p>
+              <p className="mt-1 text-sm text-muted-foreground">People</p>
             </div>
             <div>
               <p className="text-4xl font-semibold">{art.stats.total}</p>
-              <p className="mt-1 text-sm text-stone-300">Art pieces</p>
+              <p className="mt-1 text-sm text-muted-foreground">Art pieces</p>
             </div>
             <div>
               <p className="text-4xl font-semibold">{academia.stats.total}</p>
-              <p className="mt-1 text-sm text-stone-300">Learning entries</p>
+              <p className="mt-1 text-sm text-muted-foreground">Learning entries</p>
             </div>
             </div>
           </CardContent>
@@ -143,11 +149,9 @@ export default async function HomePage() {
               <CardTitle className="text-xl tracking-tight">
                 {section.title}
               </CardTitle>
+              <CardDescription>{section.description}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <p className="text-sm leading-7 text-muted-foreground">
-                {section.description}
-              </p>
               <Link
                 href={section.href}
                 className="inline-flex h-8 items-center justify-center rounded-md border border-border bg-background px-3 py-2 text-sm font-medium shadow-xs transition hover:bg-muted"

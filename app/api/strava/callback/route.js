@@ -5,15 +5,11 @@ import path from "node:path";
 import { getFirebaseSessionUser } from "@/lib/content";
 
 const STRAVA_SESSION_FILE = path.join(process.cwd(), ".data", "strava-session.json");
+const TEN_YEARS_IN_SECONDS = 60 * 60 * 24 * 365 * 10;
 
 function persistStravaSession(value) {
   fs.mkdirSync(path.dirname(STRAVA_SESSION_FILE), { recursive: true });
   fs.writeFileSync(STRAVA_SESSION_FILE, JSON.stringify(value, null, 2));
-}
-
-function getBaseUrl(request) {
-  const configuredUrl = process.env.APP_URL?.trim();
-  return configuredUrl || request.nextUrl.origin;
 }
 
 export async function GET(request) {
@@ -78,17 +74,24 @@ export async function GET(request) {
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 60 * 60 * 24 * 180,
+    maxAge: TEN_YEARS_IN_SECONDS,
   });
   cookieStore.set("strava_athlete_name", athleteName, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 60 * 60 * 24 * 180,
+    maxAge: TEN_YEARS_IN_SECONDS,
+  });
+  cookieStore.set("strava_athlete_id", athleteId, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: TEN_YEARS_IN_SECONDS,
   });
   cookieStore.delete("strava_oauth_state");
 
-  const redirectTarget = new URL("/dashboard?strava=connected", getBaseUrl(request));
+  const redirectTarget = new URL("/dashboard?strava=connected", request.nextUrl.origin);
   return NextResponse.redirect(redirectTarget);
 }

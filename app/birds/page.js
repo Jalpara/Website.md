@@ -1,5 +1,4 @@
-import BirdCard from "@/components/BirdCard";
-import EmptyState from "@/components/EmptyState";
+import BirdsExplorer from "@/components/BirdsExplorer";
 import PageShell from "@/components/PageShell";
 import SectionHeading from "@/components/SectionHeading";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,18 +29,7 @@ export default async function BirdsPage() {
         </CardContent>
       </Card>
 
-      {birds.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {birds.map((bird) => (
-            <BirdCard key={bird.slug} bird={bird} />
-          ))}
-        </div>
-      ) : (
-        <EmptyState
-          title="No bird notes yet"
-          description="Add markdown files under `content/birds` using the bird name as the filename."
-        />
-      )}
+      <BirdsExplorer birds={birds} />
     </PageShell>
   );
 }

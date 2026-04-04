@@ -131,11 +131,20 @@ function ConservationStatus({ status }) {
   }
 
   return (
-    <section className="rounded-[1.75rem] border border-amber-100 bg-[linear-gradient(135deg,_rgba(251,191,36,0.08),_rgba(255,255,255,0.98))] p-5">
-      <p className="bg-amber-50 px-3 py-2 text-center text-xs font-semibold uppercase tracking-[0.24em] text-sky-700">
-        Conservation Status
-      </p>
-      <div className="mt-5 grid grid-cols-4 gap-3 sm:grid-cols-7">
+    <Card className="border-border/70 bg-background/90">
+      <CardHeader className="space-y-3">
+        <p className="rounded-md bg-muted px-3 py-2 text-center text-xs font-semibold uppercase tracking-[0.24em] text-sky-700">
+          Conservation Status
+        </p>
+        <p
+          className={`text-center text-xl font-semibold ${
+            meta?.text ?? "text-foreground"
+          }`}
+        >
+          {meta?.label ?? status}
+        </p>
+      </CardHeader>
+      <CardContent className="grid grid-cols-4 gap-3 pt-0 sm:grid-cols-7">
         {CONSERVATION_LEVELS.map((level) => {
           const isActive = meta?.code === level.code;
           return (
@@ -144,26 +153,19 @@ function ConservationStatus({ status }) {
                 className={`mx-auto flex h-11 w-11 items-center justify-center rounded-full border text-sm font-semibold ${
                   isActive
                     ? meta.accent
-                    : "border-stone-300 bg-white text-stone-500"
+                    : "border-border bg-muted/40 text-muted-foreground"
                 }`}
               >
                 {level.code}
               </div>
-              <p className="mt-2 text-[11px] leading-4 text-stone-500">
+              <p className="mt-2 text-[11px] leading-4 text-muted-foreground">
                 {level.label}
               </p>
             </div>
           );
         })}
-      </div>
-      <p
-        className={`mt-5 text-center text-xl font-semibold ${
-          meta?.text ?? "text-stone-900"
-        }`}
-      >
-        {meta?.label ?? status}
-      </p>
-    </section>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -193,7 +195,7 @@ export default async function BirdDetailPage({ params }) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-6 py-16 sm:px-10 lg:px-12">
+    <main className="flex w-full flex-1 flex-col gap-10 px-6 py-16 sm:px-10 lg:px-12">
       <Link
         href="/birds"
         className="text-sm font-medium text-stone-600 transition hover:text-stone-950"
