@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import fs from "node:fs";
 import path from "node:path";
+import { getFirebaseSessionUser } from "@/lib/content";
 
 const STRAVA_SESSION_FILE = path.join(process.cwd(), ".data", "strava-session.json");
 
@@ -11,11 +12,12 @@ function persistStravaSession(value) {
 }
 
 function getBaseUrl(request) {
-  const configuredUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  const configuredUrl = process.env.APP_URL?.trim();
   return configuredUrl || request.nextUrl.origin;
 }
 
 export async function GET(request) {
+  const currentUser = await getFirebaseSessionUser();
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get("code");
   const state = requestUrl.searchParams.get("state");
@@ -23,12 +25,16 @@ export async function GET(request) {
   const cookieStore = await cookies();
   const savedState = cookieStore.get("strava_oauth_state")?.value ?? "";
 
+  if (!currentUser?.isAdmin) {
+    return NextResponse.redirect(new URL("/dashboard?strava=unauthorized", request.url));
+  }
+
   if (error) {
-    return NextResponse.redirect(new URL(`/fitness?strava=${error}`, request.url));
+    return NextResponse.redirect(new URL(`/dashboard?strava=${error}`, request.url));
   }
 
   if (!code || !state || !savedState || state !== savedState) {
-    return NextResponse.redirect(new URL("/fitness?strava=invalid-state", request.url));
+    return NextResponse.redirect(new URL("/dashboard?strava=invalid-state", request.url));
   }
 
   const response = await fetch("https://www.strava.com/oauth/token", {
@@ -45,10 +51,18 @@ export async function GET(request) {
   });
 
   if (!response.ok) {
-    return NextResponse.redirect(new URL("/fitness?strava=token-error", request.url));
+    return NextResponse.redirect(new URL("/dashboard?strava=token-error", request.url));
   }
 
   const payload = await response.json();
+  const allowedAthleteId = process.env.STRAVA_ALLOWED_ATHLETE_ID?.trim() ?? "";
+  const athleteId = payload?.athlete?.id ? String(payload.athlete.id) : "";
+
+  if (allowedAthleteId && athleteId && athleteId !== allowedAthleteId) {
+    cookieStore.delete("strava_oauth_state");
+    return NextResponse.redirect(new URL("/dashboard?strava=wrong-athlete", request.url));
+  }
+
   const athleteName = [payload.athlete?.firstname, payload.athlete?.lastname]
     .filter(Boolean)
     .join(" ");
@@ -56,6 +70,7 @@ export async function GET(request) {
   persistStravaSession({
     refreshToken: payload.refresh_token,
     athleteName,
+    athleteId,
   });
 
   cookieStore.set("strava_refresh_token", payload.refresh_token, {
@@ -74,6 +89,6 @@ export async function GET(request) {
   });
   cookieStore.delete("strava_oauth_state");
 
-  const redirectTarget = new URL("/fitness?strava=connected", getBaseUrl(request));
+  const redirectTarget = new URL("/dashboard?strava=connected", getBaseUrl(request));
   return NextResponse.redirect(redirectTarget);
 }

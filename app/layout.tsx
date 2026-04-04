@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import AppShell from "@/components/AppShell";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
@@ -15,10 +17,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Obsidian Bookshelf",
-    template: "%s | Obsidian Bookshelf",
+    default: "Aditya Rao",
+    template: "%s | Aditya Rao",
   },
-  description: "A Next.js bookshelf powered entirely by Obsidian markdown files.",
+  description: "Aditya Rao's personal website, powered by markdown content.",
 };
 
 export default function RootLayout({
@@ -29,11 +31,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-background text-foreground">
-        <TooltipProvider>{children}</TooltipProvider>
+        <TooltipProvider>
+          <ThemeProvider>
+            <AppShell>{children}</AppShell>
+          </ThemeProvider>
+        </TooltipProvider>
       </body>
     </html>
   );

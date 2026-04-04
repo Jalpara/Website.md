@@ -1,14 +1,21 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { getFirebaseSessionUser } from "@/lib/content";
 
 function getBaseUrl(request) {
-  const configuredUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  const configuredUrl = process.env.APP_URL?.trim();
   return configuredUrl || request.nextUrl.origin;
 }
 
 export async function GET(request) {
+  const currentUser = await getFirebaseSessionUser();
+
+  if (!currentUser?.isAdmin) {
+    return NextResponse.redirect(new URL("/dashboard?strava=unauthorized", request.url));
+  }
+
   if (!process.env.STRAVA_CLIENT_ID || !process.env.STRAVA_CLIENT_SECRET) {
-    return NextResponse.redirect(new URL("/fitness?strava=missing-config", request.url));
+    return NextResponse.redirect(new URL("/dashboard?strava=missing-config", request.url));
   }
 
   const state = crypto.randomUUID();

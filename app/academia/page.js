@@ -3,7 +3,6 @@ import EmptyState from "@/components/EmptyState";
 import PageShell from "@/components/PageShell";
 import SectionHeading from "@/components/SectionHeading";
 import StatCard from "@/components/StatCard";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAcademiaOverview } from "@/lib/content";
 
 export const metadata = {
@@ -47,44 +46,6 @@ export default function AcademiaPage() {
         <StatCard label="Doing" value={overview.stats.ongoing} />
         <StatCard label="Interested" value={overview.stats.interested} />
       </section>
-
-      <section className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-        <Card>
-          <CardHeader>
-            <CardTitle>Collection folder</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-5 pt-0">
-            <p className="text-sm leading-7 text-muted-foreground">
-            Keep each degree, course, or program as one markdown note and use the
-            `section` plus `status` fields to control where it appears.
-            </p>
-          <p className="rounded-xl border bg-muted px-5 py-4 font-mono text-sm">
-            content/academia/*.md
-          </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Suggested frontmatter</CardTitle>
-          </CardHeader>
-          <CardContent className="pt-0">
-          <pre className="overflow-x-auto rounded-xl border bg-muted p-5 text-sm leading-7 text-foreground">
-            <code>{`---
-title: BBA
-provider: DY Patil Online University
-section: Formal Education
-status: Doing
-progress: Ongoing
-date: 2026-04-03
-tags: ["Business", "Management"]
-description: Current formal education focused on business fundamentals.
----`}</code>
-          </pre>
-          </CardContent>
-        </Card>
-      </section>
-
       <section className="grid gap-6 lg:grid-cols-2">
         <AcademiaSection
           title="Formal Education"
