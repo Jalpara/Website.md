@@ -30,14 +30,14 @@ export const metadata = {
 
 function StatCard({ label, value, hint }) {
   return (
-    <div className="rounded-[2rem] border border-white/10 bg-white/75 p-5 shadow-[0_20px_70px_rgba(15,23,42,0.08)] backdrop-blur">
-      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-stone-500">
+    <div className="rounded-[2rem] border border-border/70 bg-background/90 p-5">
+      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
         {label}
       </p>
-      <p className="mt-3 text-4xl font-semibold tracking-tight text-stone-950">
+      <p className="mt-3 text-4xl font-semibold tracking-tight text-foreground">
         {value}
       </p>
-      {hint ? <p className="mt-2 text-sm text-stone-600">{hint}</p> : null}
+      {hint ? <p className="mt-2 text-sm text-muted-foreground">{hint}</p> : null}
     </div>
   );
 }
@@ -47,11 +47,11 @@ function PracticeCard({ practice }) {
     <div className="rounded-xl border border-border/70 bg-muted/20 p-4">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h3 className="text-base font-semibold tracking-tight text-stone-950">
+          <h3 className="text-base font-semibold tracking-tight text-foreground">
             {practice.title}
           </h3>
           {practice.dateLabel ? (
-            <p className="mt-2 text-sm text-stone-600">{practice.dateLabel}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{practice.dateLabel}</p>
           ) : null}
         </div>
         <Badge variant="secondary">{practice.solveTime || "Pending"}</Badge>
@@ -176,11 +176,11 @@ export default async function RubiksPage({ searchParams }) {
               {competition.leaderboard.slice(0, 8).map((entry, index) => (
                 <div
                   key={entry.playerName}
-                  className="rounded-xl border border-border/70 bg-muted/20 p-4 text-sm text-stone-700"
+                  className="rounded-xl border border-border/70 bg-muted/20 p-4 text-sm text-muted-foreground"
                 >
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-stone-950 text-xs font-semibold text-stone-50">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground text-xs font-semibold text-background">
                         {index + 1}
                       </span>
                       <Avatar
@@ -188,7 +188,7 @@ export default async function RubiksPage({ searchParams }) {
                         photoUrl={entry.photoUrl}
                         tone="amber"
                       />
-                      <span className="font-semibold text-stone-950">
+                      <span className="font-semibold text-foreground">
                         {entry.playerName}
                       </span>
                     </div>
@@ -196,14 +196,14 @@ export default async function RubiksPage({ searchParams }) {
                       {entry.bestTime}
                     </span>
                   </div>
-                  <p className="mt-2 text-stone-600">
+                  <p className="mt-2 text-muted-foreground">
                     {entry.attemptCount} attempts • avg {entry.averageTime}
                   </p>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-sm leading-7 text-stone-600">
+            <p className="text-sm leading-7 text-muted-foreground">
               No competitive solves yet. Sign in and record the
               first one.
             </p>
@@ -262,10 +262,10 @@ export default async function RubiksPage({ searchParams }) {
                         photoUrl={solve.photoUrl}
                       />
                       <div>
-                        <h3 className="text-lg font-semibold tracking-tight text-stone-950">
+                        <h3 className="text-lg font-semibold tracking-tight text-foreground">
                           {solve.playerName}
                         </h3>
-                        <p className="mt-2 text-sm text-stone-600">
+                        <p className="mt-2 text-sm text-muted-foreground">
                           {solve.dateLabel ||
                             (solve.recordedAt
                               ? new Date(solve.recordedAt).toLocaleString("en", {
@@ -284,7 +284,7 @@ export default async function RubiksPage({ searchParams }) {
                 </div>
               ))
             ) : (
-              <p className="text-sm leading-7 text-stone-600">
+              <p className="text-sm leading-7 text-muted-foreground">
                 No competition solves recorded yet.
               </p>
             )}

@@ -3,6 +3,7 @@ import EmptyState from "@/components/EmptyState";
 import PageShell from "@/components/PageShell";
 import SectionHeading from "@/components/SectionHeading";
 import StatCard from "@/components/StatCard";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getAcademiaOverview } from "@/lib/content";
 
 export const metadata = {
@@ -42,10 +43,40 @@ export default function AcademiaPage() {
 
       <section className="grid gap-4 md:grid-cols-4">
         <StatCard label="Total" value={overview.stats.total} />
-        <StatCard label="Done" value={overview.stats.completed} />
+        <StatCard label="Dropped" value={overview.stats.dropped} />
         <StatCard label="Doing" value={overview.stats.ongoing} />
         <StatCard label="Interested" value={overview.stats.interested} />
       </section>
+
+      <Tabs defaultValue="doing" className="space-y-6">
+        <TabsList>
+          <TabsTrigger value="doing">Doing</TabsTrigger>
+          <TabsTrigger value="dropped">Dropped</TabsTrigger>
+          <TabsTrigger value="interested">Interested</TabsTrigger>
+        </TabsList>
+        <TabsContent value="doing">
+          <AcademiaSection
+            title="Currently doing"
+            entries={overview.ongoing}
+            emptyTitle="No ongoing academia entries yet"
+          />
+        </TabsContent>
+        <TabsContent value="dropped">
+          <AcademiaSection
+            title="Dropped"
+            entries={overview.dropped}
+            emptyTitle="No dropped academia entries yet"
+          />
+        </TabsContent>
+        <TabsContent value="interested">
+          <AcademiaSection
+            title="Interested"
+            entries={overview.interested}
+            emptyTitle="No interested academia entries yet"
+          />
+        </TabsContent>
+      </Tabs>
+
       <section className="grid gap-6 lg:grid-cols-2">
         <AcademiaSection
           title="Formal Education"

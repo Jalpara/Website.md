@@ -81,7 +81,7 @@ export default async function HomePage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/writing"
-              className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/80"
+              className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary/80"
             >
               Read writing
             </Link>

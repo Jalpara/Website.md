@@ -44,6 +44,7 @@ import {
 } from "@/components/ui/sidebar";
 import ThemeToggle from "@/components/ThemeToggle";
 import SidebarAccountPanel from "@/components/SidebarAccountPanel";
+import DashboardSidebar from "@/components/DashboardSidebar";
 
 const navigationGroups = [
   {
@@ -66,7 +67,7 @@ const navigationGroups = [
     label: "Life",
     items: [
       { href: "/fitness", label: "Fitness", icon: Trophy },
-      { href: "/rubiks", label: "Rubik's", icon: TimerReset },
+      { href: "/rubiks", label: "Rubiks Cube", icon: TimerReset },
       { href: "/birds", label: "Birds", icon: Bird },
       { href: "/instruments", label: "Instruments", icon: Music4 },
       { href: "/art", label: "Art", icon: Palette },
@@ -116,65 +117,70 @@ function isRouteActive(pathname, href) {
 export default function AppShell({ children }) {
   const pathname = usePathname();
   const breadcrumbs = getBreadcrumbs(pathname);
+  const isDashboardRoute = pathname.startsWith("/dashboard");
 
   return (
     <SidebarProvider defaultOpen>
+      {isDashboardRoute ? (
+        <DashboardSidebar pathname={pathname} />
+      ) : (
         <Sidebar variant="inset" collapsible="icon">
-        <SidebarHeader className="border-b border-sidebar-border px-2 py-3">
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                render={<Link href="/" />}
-                size="lg"
-                tooltip="Aditya Rao"
-                className="h-12"
-              >
-                <div className="flex size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                  <BookOpen className="size-4" />
-                </div>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold">Aditya Rao</span>
-                  <span className="truncate text-xs text-sidebar-foreground/70">
-                    Personal website
-                  </span>
-                </div>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarHeader>
+          <SidebarHeader className="border-b border-sidebar-border px-2 py-3">
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  render={<Link href="/" />}
+                  size="lg"
+                  tooltip="Aditya Rao"
+                  className="h-12"
+                >
+                  <div className="flex size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+                    <BookOpen className="size-4" />
+                  </div>
+                  <div className="grid flex-1 text-left text-sm leading-tight">
+                    <span className="truncate font-semibold">Aditya Rao</span>
+                    <span className="truncate text-xs text-sidebar-foreground/70">
+                      Personal website
+                    </span>
+                  </div>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarHeader>
 
-        <SidebarContent>
-      {navigationGroups.map((group) => (
-            <SidebarGroup key={group.label}>
-              <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {group.items.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <SidebarMenuItem key={item.href}>
-                        <SidebarMenuButton
-                          render={<Link href={item.href} />}
-                          tooltip={item.label}
-                          isActive={isRouteActive(pathname, item.href)}
-                        >
-                          <Icon />
-                          <span>{item.label}</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    );
-                  })}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          ))}
-        </SidebarContent>
+          <SidebarContent>
+            {navigationGroups.map((group) => (
+              <SidebarGroup key={group.label}>
+                <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+                <SidebarGroupContent>
+                  <SidebarMenu>
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <SidebarMenuItem key={item.href}>
+                          <SidebarMenuButton
+                            render={<Link href={item.href} />}
+                            tooltip={item.label}
+                            isActive={isRouteActive(pathname, item.href)}
+                          >
+                            <Icon />
+                            <span>{item.label}</span>
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      );
+                    })}
+                  </SidebarMenu>
+                </SidebarGroupContent>
+              </SidebarGroup>
+            ))}
+          </SidebarContent>
 
-        <SidebarFooter className="border-t border-sidebar-border p-3 text-xs text-sidebar-foreground/70">
-          <SidebarAccountPanel />
-        </SidebarFooter>
-        <SidebarRail />
-      </Sidebar>
+          <SidebarFooter className="border-t border-sidebar-border p-3 text-xs text-sidebar-foreground/70">
+            <SidebarAccountPanel />
+          </SidebarFooter>
+          <SidebarRail />
+        </Sidebar>
+      )}
 
       <div className="app-surface flex min-h-svh w-full flex-1 flex-col">
         <header className="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur">
@@ -206,13 +212,6 @@ export default function AppShell({ children }) {
 
         <div className="flex flex-1 flex-col">{children}</div>
 
-        <footer className="border-t border-border/70 bg-background/90">
-          <div className="flex w-full items-center px-4 py-4 md:px-6">
-            <p className="text-xs text-muted-foreground">
-              Markdown stays the source of truth.
-            </p>
-          </div>
-        </footer>
       </div>
     </SidebarProvider>
   );

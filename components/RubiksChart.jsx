@@ -1,13 +1,25 @@
 "use client";
 
-import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import {
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip,
-} from "@/components/ui/chart";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+  CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+const PRACTICE_COLOR = "#22c55e";
+const COMPETITION_COLOR = "#3b82f6";
 
 function formatSolveTime(secondsValue) {
   const minutes = Math.floor(secondsValue / 60);
@@ -50,7 +62,7 @@ function CustomTooltip({ active, payload }) {
   }
 
   return (
-    <div className="grid gap-2 rounded-lg border bg-background px-3 py-2 text-xs shadow-md">
+    <div className="grid gap-2 rounded-lg border border-border/70 bg-background px-3 py-2 text-xs shadow-md">
       <p className="font-medium text-foreground">{point.label}</p>
       {point.practiceSeconds !== null ? (
         <div className="grid gap-1">
@@ -70,26 +82,15 @@ function CustomTooltip({ active, payload }) {
   );
 }
 
-const chartConfig = {
-  practiceSeconds: {
-    label: "Personal practice",
-    color: "var(--chart-2)",
-  },
-  competitionSeconds: {
-    label: "Competition",
-    color: "var(--chart-4)",
-  },
-};
-
 export default function RubiksChart({ chart }) {
   const practiceChart = chart.practice ?? [];
   const competitionChart = chart.competition ?? [];
   const chartData = buildChartData(practiceChart, competitionChart);
-  const hasData = practiceChart.length > 0 || competitionChart.length > 0;
+  const hasData = chartData.length > 0;
 
   if (!hasData) {
     return (
-      <Card>
+      <Card className="border-border/70 bg-background/90">
         <CardHeader>
           <CardTitle>No solves yet</CardTitle>
           <CardDescription>
@@ -101,53 +102,60 @@ export default function RubiksChart({ chart }) {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Solve-time graph</CardTitle>
-        <CardDescription>
+    <Card className="border-border/70 bg-background/90">
+        <CardHeader>
+          <CardTitle>Solve-time graph</CardTitle>
+          <CardDescription>
           Lower is better. Hover any point to see whose solve it was.
-        </CardDescription>
-      </CardHeader>
+          </CardDescription>
+        </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="min-h-[320px] w-full">
-          <LineChart data={chartData} margin={{ left: 12, right: 12, top: 8 }}>
-            <CartesianGrid vertical={false} />
-            <XAxis
-              dataKey="index"
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-              tickFormatter={(value) => `#${value}`}
-            />
-            <YAxis
-              tickLine={false}
-              axisLine={false}
-              tickMargin={8}
-              tickFormatter={(value) => formatSolveTime(value)}
-              width={72}
-            />
-            <ChartTooltip cursor={false} content={<CustomTooltip />} />
-            <ChartLegend content={<ChartLegendContent />} />
-            <Line
-              type="monotone"
-              dataKey="practiceSeconds"
-              stroke="var(--color-practiceSeconds)"
-              strokeWidth={2}
-              dot={{ r: 4 }}
-              activeDot={{ r: 6 }}
-              connectNulls
-            />
-            <Line
-              type="monotone"
-              dataKey="competitionSeconds"
-              stroke="var(--color-competitionSeconds)"
-              strokeWidth={2}
-              dot={{ r: 4 }}
-              activeDot={{ r: 6 }}
-              connectNulls
-            />
-          </LineChart>
-        </ChartContainer>
+        <div className="h-[290px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={chartData} margin={{ left: 8, right: 8, top: 4, bottom: 4 }}>
+              <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
+              <XAxis
+                dataKey="index"
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                minTickGap={24}
+                stroke="hsl(var(--muted-foreground))"
+                tickFormatter={(value) => `#${value}`}
+              />
+              <YAxis
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                tickFormatter={(value) => formatSolveTime(value)}
+                width={72}
+                stroke="hsl(var(--muted-foreground))"
+              />
+              <Tooltip cursor={false} content={<CustomTooltip />} />
+              <Legend />
+              <Line
+                type="monotone"
+                dataKey="practiceSeconds"
+                name="Personal practice"
+                stroke={PRACTICE_COLOR}
+                strokeWidth={2}
+                dot={{ r: 5, fill: PRACTICE_COLOR, stroke: PRACTICE_COLOR }}
+                activeDot={{ r: 7, fill: PRACTICE_COLOR, stroke: PRACTICE_COLOR }}
+                connectNulls
+              />
+              <Line
+                type="monotone"
+                dataKey="competitionSeconds"
+                name="Competition"
+                stroke={COMPETITION_COLOR}
+                strokeWidth={2}
+                dot={{ r: 5, fill: COMPETITION_COLOR, stroke: COMPETITION_COLOR }}
+                activeDot={{ r: 7, fill: COMPETITION_COLOR, stroke: COMPETITION_COLOR }}
+                connectNulls
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
       </CardContent>
     </Card>
   );

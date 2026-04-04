@@ -136,34 +136,34 @@ export default function RubiksTimerLauncher({
         type="button"
         onClick={openModal}
         disabled={disabled}
-        className="inline-flex rounded-full bg-stone-950 px-5 py-3 text-sm font-semibold text-stone-50 transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-300"
+        className="inline-flex h-10 items-center justify-center rounded-md border border-border bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:border-border/60 disabled:bg-muted disabled:text-muted-foreground"
       >
         {actionLabel}
       </button>
 
       {isOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/70 px-6">
-          <div className="w-full max-w-xl rounded-[2rem] border border-white/10 bg-white p-8 shadow-[0_30px_90px_rgba(15,23,42,0.28)]">
+          <div className="w-full max-w-xl rounded-[2rem] border border-border/70 bg-background p-8 shadow-[0_30px_90px_rgba(15,23,42,0.28)]">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-stone-500">
+                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-muted-foreground">
                   {isPracticeMode ? "Personal practice timer" : "Competition timer"}
                 </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-stone-950">
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground">
                   {formatElapsed(elapsedMs)}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={closeModal}
-                className="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-900 hover:text-stone-950"
+                className="rounded-full border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition hover:border-foreground hover:text-foreground"
               >
                 Close
               </button>
             </div>
 
-            <div className="mt-8 rounded-[1.75rem] bg-stone-950 px-6 py-10 text-center text-stone-50">
-              <p className="text-sm uppercase tracking-[0.24em] text-stone-400">
+            <div className="mt-8 rounded-[1.75rem] bg-foreground px-6 py-10 text-center text-background">
+              <p className="text-sm uppercase tracking-[0.24em] text-background/70">
                 {isSaving
                   ? "Saving solve"
                   : isRunning
@@ -175,12 +175,12 @@ export default function RubiksTimerLauncher({
               </p>
             </div>
 
-            <p className="mt-6 text-sm leading-7 text-stone-600">
+            <p className="mt-6 text-sm leading-7 text-muted-foreground">
               Click this button once to open the timer. Then use the space bar:
               first press starts the solve, second press stops it and writes the
               next practice note automatically.
             </p>
-            <p className="mt-3 text-sm leading-7 text-stone-600">
+            <p className="mt-3 text-sm leading-7 text-muted-foreground">
               {currentUser
                 ? isPracticeMode
                   ? `This solve will be saved to your private practice notes as ${currentUser?.email || "owner"}.`

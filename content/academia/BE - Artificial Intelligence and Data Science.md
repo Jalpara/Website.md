@@ -1,11 +1,16 @@
 ---
 title: BE in Artificial Intelligence and Data Science
-provider: ""
+provider: ''
 section: Formal Education
-status: Done
+status: Dropped
 progress: Completed
-date: 2026-04-03
-tags: ["Artificial Intelligence", "Data Science", "Engineering"]
-description: Completed undergraduate engineering focused on artificial intelligence and data science.
+date: 2026-04-03T00:00:00.000Z
+tags:
+  - Artificial Intelligence
+  - Data Science
+  - Engineering
+description: >-
+  Completed undergraduate engineering focused on artificial intelligence and
+  data science.
 ---
 

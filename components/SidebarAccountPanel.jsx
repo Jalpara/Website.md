@@ -250,14 +250,6 @@ export default function SidebarAccountPanel() {
             </div>
 
             <div className="p-1">
-              <button
-                type="button"
-                onClick={() => navigate("/contact")}
-                className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm transition hover:bg-accent hover:text-accent-foreground"
-              >
-                <Mail className="size-4" />
-                Contact
-              </button>
               {user?.isAdmin ? (
                 <button
                   type="button"
