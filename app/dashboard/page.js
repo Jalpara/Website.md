@@ -6,11 +6,9 @@ import {
   FolderKanban,
   ShieldCheck,
 } from "lucide-react";
-import Link from "next/link";
 import DashboardAuthPanel from "@/components/DashboardAuthPanel";
 import DashboardAnalyticsChart from "@/components/DashboardAnalyticsChart";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -127,17 +125,19 @@ export default async function DashboardPage() {
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {overview.strava.connected ? (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    render={<Link href="/api/strava/disconnect" />}
+                  <a
+                    href="/api/strava/disconnect"
+                    className="inline-flex h-8 items-center gap-1 rounded-[min(var(--radius-md),10px)] border border-border bg-background px-2.5 text-sm shadow-xs transition hover:bg-muted hover:text-foreground"
                   >
                     Disconnect Strava
-                  </Button>
+                  </a>
                 ) : (
-                  <Button size="sm" render={<Link href="/api/strava/connect" />}>
+                  <a
+                    href="/api/strava/connect"
+                    className="inline-flex h-8 items-center gap-1 rounded-[min(var(--radius-md),10px)] bg-primary px-2.5 text-sm font-medium text-primary-foreground transition hover:bg-primary/80"
+                  >
                     Connect Strava
-                  </Button>
+                  </a>
                 )}
               </div>
             </div>
