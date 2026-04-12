@@ -19,14 +19,14 @@ export async function GET(request) {
 
     if (collection && slug) {
       return NextResponse.json({
-        entry: getDashboardEntry(collection, slug),
+        entry: await getDashboardEntry(collection, slug),
       });
     }
 
     const overview = await getDashboardOverview();
 
     return NextResponse.json({
-      collections: getDashboardCollections(),
+      collections: await getDashboardCollections(),
       strava: overview.strava,
     });
   } catch (error) {

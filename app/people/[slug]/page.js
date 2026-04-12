@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPersonSlugs, getPersonBySlug } from "@/lib/content";
 
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
-  return getAllPersonSlugs().map((slug) => ({ slug }));
+  return (await getAllPersonSlugs()).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {

@@ -9,8 +9,10 @@ export const metadata = {
   description: "A markdown-backed directory of interesting people.",
 };
 
-export default function PeoplePage() {
-  const people = getAllPeople();
+export const dynamic = "force-dynamic";
+
+export default async function PeoplePage() {
+  const people = await getAllPeople();
 
   return (
     <PageShell>
